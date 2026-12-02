@@ -1,0 +1,25 @@
+name: SAP FB50 Vendor Posting (Dry Run)
+description: Hybrid SAP GUI Scripting workflow with OCR verification and Set-of-Mark trace.
+dry_run: true
+save_som_artifacts: true
+steps:
+  - name: Open FB50 transaction
+    action: sap_tcode
+    target: FB50
+
+  - name: Enter document date
+    action: sap_set
+    target: wnd[0]/usr/ctxtBKPF-BLDAT
+    value: "02.12.2026"
+    params:
+      vision_query: Document Date
+
+  - name: Verify screen title via OCR
+    action: ocr_assert
+    value: FB50
+
+  - name: Post accounting document
+    action: sap_press
+    target: wnd[0]/tbar[0]/btn[11]
+    params:
+      vision_query: Post
